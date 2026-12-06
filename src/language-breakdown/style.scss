@@ -1,0 +1,62 @@
+@use "../shared/common";
+
+.wpgh-languages {
+	display: flex;
+	flex-direction: column;
+	gap: 0.9em;
+}
+
+.wpgh-languages__bar {
+	display: flex;
+	gap: 2px;
+	height: 0.6em;
+	overflow: hidden;
+	border-radius: 1em;
+
+	span {
+		flex-basis: 0;
+		min-width: 3px;
+	}
+}
+
+.is-chart-donut .wpgh-languages {
+	flex-direction: row;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 1.5em;
+}
+
+.wpgh-languages__donut {
+	flex: none;
+	width: 9em;
+	aspect-ratio: 1;
+	border-radius: 50%;
+	// Punch out the middle so it reads as a donut on any background.
+	mask: radial-gradient(circle, transparent 54%, #000 55%);
+}
+
+.wpgh-languages__legend {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.4em 1.25em;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	font-size: 0.9em;
+
+	li {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.4em;
+	}
+}
+
+.is-chart-donut .wpgh-languages__legend {
+	flex: 1 1 10em;
+	flex-direction: column;
+}
+
+.wpgh-languages__pct {
+	opacity: 0.7;
+	font-variant-numeric: tabular-nums;
+}

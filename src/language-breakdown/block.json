@@ -1,0 +1,74 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "wpgh/language-breakdown",
+	"version": "1.0.0",
+	"title": "GitHub Languages",
+	"category": "wpgh",
+	"icon": "chart-pie",
+	"description": "Which languages make up a user’s public repositories, as a bar or donut.",
+	"keywords": [ "github", "languages", "code", "skills" ],
+	"textdomain": "wpgh-blocks",
+	"attributes": {
+		"username": {
+			"type": "string",
+			"default": ""
+		},
+		"chart": {
+			"type": "string",
+			"enum": [ "bar", "donut" ],
+			"default": "bar"
+		},
+		"maxLanguages": {
+			"type": "number",
+			"default": 6
+		},
+		"exclude": {
+			"type": "string",
+			"default": ""
+		},
+		"showLegend": {
+			"type": "boolean",
+			"default": true
+		},
+		"showPercent": {
+			"type": "boolean",
+			"default": true
+		}
+	},
+	"supports": {
+		"html": false,
+		"align": [ "wide", "full" ],
+		"color": {
+			"background": true,
+			"text": true
+		},
+		"spacing": {
+			"margin": true,
+			"padding": true,
+			"__experimentalDefaultControls": {
+				"margin": true,
+				"padding": true
+			}
+		},
+		"__experimentalBorder": {
+			"color": true,
+			"radius": true,
+			"style": true,
+			"width": true,
+			"__experimentalDefaultControls": {
+				"color": true,
+				"radius": true,
+				"style": true,
+				"width": true
+			}
+		},
+		"shadow": true,
+		"typography": {
+			"fontSize": true
+		}
+	},
+	"editorScript": "file:./index.js",
+	"style": "file:./style-index.css",
+	"render": "file:./render.php"
+}

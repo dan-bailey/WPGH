@@ -1,0 +1,100 @@
+@use "../shared/common";
+
+.wpgh-release {
+	display: flex;
+	flex-direction: column;
+	gap: 0.9em;
+}
+
+.wpgh-release__header {
+	display: flex;
+	flex-direction: column;
+	gap: 0.2em;
+
+	p {
+		margin: 0;
+	}
+}
+
+.wpgh-release__repo {
+	font-size: 0.85em;
+	opacity: 0.75;
+}
+
+.wpgh-release__title {
+	margin: 0;
+	font-size: 1.4em;
+	line-height: 1.25;
+}
+
+.wpgh-release__meta {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.3em 1em;
+	font-size: 0.9em;
+	opacity: 0.8;
+}
+
+.wpgh-release__tag {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.35em;
+	font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.wpgh-release__notes summary {
+	cursor: pointer;
+	font-weight: 600;
+}
+
+.wpgh-release__notes-body {
+	font-size: 0.95em;
+
+	> :first-child {
+		margin-top: 0.5em;
+	}
+
+	> :last-child {
+		margin-bottom: 0;
+	}
+
+	img {
+		max-width: 100%;
+		height: auto;
+	}
+
+	pre {
+		overflow-x: auto;
+	}
+}
+
+.wpgh-release__assets {
+	display: flex;
+	flex-direction: column;
+	gap: 0.4em;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	font-size: 0.9em;
+
+	li {
+		display: flex;
+		align-items: center;
+		gap: 0.5em;
+		min-width: 0;
+	}
+
+	a {
+		overflow-wrap: anywhere;
+	}
+}
+
+.wpgh-release__size {
+	margin-left: auto;
+	white-space: nowrap;
+	opacity: 0.7;
+}
+
+.wpgh-release__action {
+	margin: 0;
+}

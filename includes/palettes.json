@@ -1,0 +1,12 @@
+{
+	"github": { "label": "GitHub green", "colors": [ "#ebedf0", "#9be9a8", "#40c463", "#30a14e", "#216e39" ] },
+	"github-dark": { "label": "GitHub green (dark)", "colors": [ "#161b22", "#0e4429", "#006d32", "#26a641", "#39d353" ] },
+	"auto": { "label": "GitHub green (follows light/dark mode)", "colors": [ "#ebedf0", "#9be9a8", "#40c463", "#30a14e", "#216e39" ] },
+	"ocean": { "label": "Ocean", "colors": [ "#ebedf0", "#c0ddf9", "#73b3f3", "#3886e1", "#17459e" ] },
+	"sunset": { "label": "Sunset", "colors": [ "#ebedf0", "#ffd6a5", "#ff9f68", "#f6546a", "#a4133c" ] },
+	"grape": { "label": "Grape", "colors": [ "#ebedf0", "#e0c3fc", "#b28dff", "#8a5cf6", "#5b21b6" ] },
+	"halloween": { "label": "Halloween", "colors": [ "#ebedf0", "#ffee4a", "#ffc501", "#fe9600", "#03001c" ] },
+	"mono": { "label": "Monochrome", "colors": [ "#ebedf0", "#c6c6c6", "#8e8e8e", "#555555", "#1f1f1f" ] },
+	"theme": { "label": "Current text color", "colors": [] },
+	"custom": { "label": "Custom", "colors": [] }
+}

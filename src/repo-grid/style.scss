@@ -1,0 +1,27 @@
+@use "../shared/common";
+@use "../shared/repo-card";
+
+.wpgh-repo-grid {
+	display: grid;
+	// Set column count when wide; collapses below ~16em per column.
+	--wpgh-gaps: calc((var(--wpgh-columns, 2) - 1) * 1em);
+	--wpgh-col-width: calc((100% - var(--wpgh-gaps)) / var(--wpgh-columns, 2));
+	--wpgh-col-min: max(16em, var(--wpgh-col-width));
+	grid-template-columns: repeat(auto-fill, minmax(var(--wpgh-col-min), 1fr));
+	gap: 1em;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+
+	> li {
+		display: flex;
+		margin: 0;
+		padding: 1em;
+		border: 1px solid color-mix(in srgb, currentcolor 18%, transparent);
+		border-radius: 6px;
+	}
+
+	.wpgh-repo {
+		flex: 1;
+	}
+}

@@ -1,0 +1,77 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "wpgh/activity-feed",
+	"version": "1.0.0",
+	"title": "GitHub Activity",
+	"category": "wpgh",
+	"icon": "rss",
+	"description": "Recent public activity: pushes, pull requests, releases, new repositories and more.",
+	"keywords": [ "github", "activity", "feed", "events", "commits" ],
+	"textdomain": "wpgh-blocks",
+	"attributes": {
+		"username": {
+			"type": "string",
+			"default": ""
+		},
+		"count": {
+			"type": "number",
+			"default": 8
+		},
+		"eventTypes": {
+			"type": "array",
+			"default": [
+				"push",
+				"pr",
+				"issue",
+				"release",
+				"create",
+				"fork",
+				"star"
+			]
+		},
+		"showIcons": {
+			"type": "boolean",
+			"default": true
+		},
+		"showTime": {
+			"type": "boolean",
+			"default": true
+		}
+	},
+	"supports": {
+		"html": false,
+		"align": [ "wide", "full" ],
+		"color": {
+			"background": true,
+			"text": true
+		},
+		"spacing": {
+			"margin": true,
+			"padding": true,
+			"__experimentalDefaultControls": {
+				"margin": true,
+				"padding": true
+			}
+		},
+		"__experimentalBorder": {
+			"color": true,
+			"radius": true,
+			"style": true,
+			"width": true,
+			"__experimentalDefaultControls": {
+				"color": true,
+				"radius": true,
+				"style": true,
+				"width": true
+			}
+		},
+		"shadow": true,
+		"typography": {
+			"fontSize": true
+		}
+	},
+	"editorScript": "file:./index.js",
+	"style": "file:./style-index.css",
+	"render": "file:./render.php"
+}

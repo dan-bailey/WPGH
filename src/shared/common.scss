@@ -1,0 +1,79 @@
+// Bits used by more than one block. Imported by each block's style.scss.
+.wpgh-icon {
+	flex: none;
+	width: 1em;
+	height: 1em;
+	vertical-align: -0.125em;
+}
+
+.wpgh-lang-dot {
+	display: inline-block;
+	flex: none;
+	width: 0.75em;
+	height: 0.75em;
+	border-radius: 50%;
+}
+
+.wpgh-notice {
+	margin: 0;
+	padding: 0.75em 1em;
+	border-left: 4px solid #dba617;
+	background: #fcf9e8;
+	color: #1e1e1e;
+	font-size: 14px;
+}
+
+.wpgh-loading {
+	display: flex;
+	justify-content: center;
+	padding: 2em;
+}
+
+.wpgh-screen-reader-text {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+
+// Color scheme preview in the block sidebar.
+.wpgh-swatches {
+	display: flex;
+	gap: 3px;
+	margin: -8px 0 16px;
+
+	span {
+		width: 16px;
+		height: 16px;
+		border-radius: 3px;
+		box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.1);
+	}
+}
+
+.wpgh-checkbox-group {
+	margin: 0 0 16px;
+	padding: 0;
+	border: 0;
+
+	legend {
+		margin-bottom: 8px;
+		font-size: 11px;
+		font-weight: 500;
+		text-transform: uppercase;
+	}
+
+	.components-checkbox-control {
+		margin-bottom: 8px;
+	}
+}
+
+.wpgh-field {
+	margin-bottom: 16px;
+
+	.components-base-control__label {
+		display: block;
+		margin-bottom: 8px;
+	}
+}

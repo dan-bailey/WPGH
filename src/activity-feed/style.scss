@@ -1,0 +1,43 @@
+@use "../shared/common";
+
+.wpgh-activity {
+	display: flex;
+	flex-direction: column;
+	gap: 0.6em;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.wpgh-activity__item {
+	display: flex;
+	align-items: baseline;
+	flex-wrap: wrap;
+	gap: 0.15em 0.6em;
+	margin: 0;
+	line-height: 1.45;
+
+	.wpgh-icon {
+		align-self: center;
+		opacity: 0.6;
+	}
+
+	code {
+		padding: 0.05em 0.35em;
+		border-radius: 4px;
+		background: color-mix(in srgb, currentcolor 10%, transparent);
+		font-size: 0.85em;
+	}
+}
+
+.wpgh-activity__text {
+	flex: 1 1 14em;
+	min-width: 0;
+	overflow-wrap: anywhere;
+}
+
+.wpgh-activity__time {
+	font-size: 0.8em;
+	white-space: nowrap;
+	opacity: 0.65;
+}

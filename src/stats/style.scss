@@ -1,0 +1,80 @@
+@use "../shared/common";
+
+.wpgh-stats {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(8.5em, 1fr));
+	gap: 1em;
+	margin: 0;
+}
+
+.wpgh-stat {
+	display: flex;
+	flex-direction: column;
+	gap: 0.15em;
+	min-width: 0;
+
+	dd {
+		margin: 0;
+	}
+}
+
+// Label sits under the number visually, but stays first for screen readers.
+.wpgh-stat__label {
+	order: 2;
+	font-size: 0.85em;
+	font-weight: 500;
+}
+
+.wpgh-stat__value {
+	order: 1;
+	font-size: 1.75em;
+	font-weight: 700;
+	line-height: 1.15;
+	font-variant-numeric: tabular-nums;
+}
+
+.wpgh-stat__note {
+	order: 3;
+	font-size: 0.75em;
+	opacity: 0.7;
+}
+
+.is-layout-list {
+
+	.wpgh-stats {
+		grid-template-columns: 1fr;
+		gap: 0.5em;
+	}
+
+	.wpgh-stat {
+		display: grid;
+		grid-template-columns: 1fr auto;
+		align-items: baseline;
+		column-gap: 1em;
+		padding-bottom: 0.5em;
+		border-bottom: 1px solid color-mix(in srgb, currentcolor 15%, transparent);
+
+		&:last-child {
+			padding-bottom: 0;
+			border-bottom: 0;
+		}
+	}
+
+	.wpgh-stat__label {
+		grid-column: 1;
+		grid-row: 1;
+		font-size: 1em;
+	}
+
+	.wpgh-stat__value {
+		grid-column: 2;
+		grid-row: 1 / span 2;
+		font-size: 1.25em;
+		text-align: right;
+	}
+
+	.wpgh-stat__note {
+		grid-column: 1;
+		grid-row: 2;
+	}
+}

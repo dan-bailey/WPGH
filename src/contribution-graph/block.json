@@ -1,0 +1,77 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "wpgh/contribution-graph",
+	"version": "1.0.0",
+	"title": "GitHub Contribution Graph",
+	"category": "wpgh",
+	"icon": "grid-view",
+	"description": "A GitHub-style contribution calendar with your choice of timeframe, colors and square size.",
+	"keywords": [ "github", "commits", "contributions", "heatmap", "calendar" ],
+	"textdomain": "wpgh-blocks",
+	"attributes": {
+		"username": { "type": "string", "default": "" },
+		"timeframe": {
+			"type": "string",
+			"enum": [
+				"this_month",
+				"last_3_months",
+				"last_6_months",
+				"last_12_months",
+				"this_year",
+				"year",
+				"custom"
+			],
+			"default": "last_12_months"
+		},
+		"year": { "type": "number" },
+		"startDate": { "type": "string" },
+		"endDate": { "type": "string" },
+		"colorScheme": { "type": "string", "default": "github" },
+		"customColors": {
+			"type": "array",
+			"default": [ "#ebedf0", "#9be9a8", "#40c463", "#30a14e", "#216e39" ]
+		},
+		"squareSize": { "type": "number", "default": 11 },
+		"squareGap": { "type": "number", "default": 3 },
+		"squareRadius": { "type": "number", "default": 2 },
+		"fitWidth": { "type": "boolean", "default": false },
+		"weekStart": {
+			"type": "string",
+			"enum": [ "sunday", "monday" ],
+			"default": "sunday"
+		},
+		"showTotal": { "type": "boolean", "default": true },
+		"showMonthLabels": { "type": "boolean", "default": true },
+		"showDayLabels": { "type": "boolean", "default": true },
+		"showLegend": { "type": "boolean", "default": true }
+	},
+	"supports": {
+		"html": false,
+		"align": [ "wide", "full" ],
+		"color": { "background": true, "text": true },
+		"spacing": {
+			"margin": true,
+			"padding": true,
+			"__experimentalDefaultControls": { "margin": true, "padding": true }
+		},
+		"__experimentalBorder": {
+			"color": true,
+			"radius": true,
+			"style": true,
+			"width": true,
+			"__experimentalDefaultControls": {
+				"color": true,
+				"radius": true,
+				"style": true,
+				"width": true
+			}
+		},
+		"shadow": true,
+		"typography": { "fontSize": true }
+	},
+	"example": { "attributes": { "username": "octocat" } },
+	"editorScript": "file:./index.js",
+	"style": "file:./style-index.css",
+	"render": "file:./render.php"
+}

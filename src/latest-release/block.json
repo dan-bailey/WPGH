@@ -1,0 +1,70 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "wpgh/latest-release",
+	"version": "1.0.0",
+	"title": "GitHub Latest Release",
+	"category": "wpgh",
+	"icon": "tag",
+	"description": "The newest release of a repository with version, date, notes and downloads.",
+	"keywords": [ "github", "release", "version", "download", "changelog" ],
+	"textdomain": "wpgh-blocks",
+	"attributes": {
+		"repo": {
+			"type": "string",
+			"default": ""
+		},
+		"showNotes": {
+			"type": "string",
+			"enum": [ "full", "collapsed", "none" ],
+			"default": "collapsed"
+		},
+		"showAssets": {
+			"type": "boolean",
+			"default": true
+		},
+		"showButton": {
+			"type": "boolean",
+			"default": true
+		},
+		"buttonText": {
+			"type": "string",
+			"default": ""
+		}
+	},
+	"supports": {
+		"html": false,
+		"align": [ "wide", "full" ],
+		"color": {
+			"background": true,
+			"text": true
+		},
+		"spacing": {
+			"margin": true,
+			"padding": true,
+			"__experimentalDefaultControls": {
+				"margin": true,
+				"padding": true
+			}
+		},
+		"__experimentalBorder": {
+			"color": true,
+			"radius": true,
+			"style": true,
+			"width": true,
+			"__experimentalDefaultControls": {
+				"color": true,
+				"radius": true,
+				"style": true,
+				"width": true
+			}
+		},
+		"shadow": true,
+		"typography": {
+			"fontSize": true
+		}
+	},
+	"editorScript": "file:./index.js",
+	"style": "file:./style-index.css",
+	"render": "file:./render.php"
+}

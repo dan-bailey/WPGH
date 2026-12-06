@@ -1,0 +1,17 @@
+# Files left out of the WordPress.org release (see .github/workflows/deploy.yml).
+/.git
+/.github
+/.wordpress-org
+/node_modules
+/.wp-env.json
+/.wp-env.override.json
+/.distignore
+/.gitignore
+/.editorconfig
+/package.json
+/package-lock.json
+/README.md
+/CLAUDE.md
+.DS_Store
+*.zip
+/tests

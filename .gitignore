@@ -1,0 +1,8 @@
+# macOS cruft
+.DS_Store
+
+node_modules/
+build/
+*.zip
+.wp-env.override.json
+/tests/output

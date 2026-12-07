@@ -167,7 +167,8 @@ foreach ( $wpgh_events as $wpgh_event ) {
 		continue;
 	}
 	$wpgh_text = $wpgh_describe( $wpgh_event );
-	if ( '' === $wpgh_text ) {
+	// Several reviews or comments in a row on the same thing read as one line.
+	if ( '' === $wpgh_text || ( $wpgh_items && end( $wpgh_items )['html'] === $wpgh_text ) ) {
 		continue;
 	}
 	$wpgh_items[] = array(

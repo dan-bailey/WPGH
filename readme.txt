@@ -1,5 +1,5 @@
 === WPGH Blocks ===
-Contributors: TODO-wporg-username
+Contributors: fontosaurus
 Tags: github, blocks, contributions, portfolio, developer
 Requires at least: 6.5
 Tested up to: 7.1

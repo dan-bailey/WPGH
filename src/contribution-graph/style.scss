@@ -118,6 +118,14 @@
 		--wpgh-g: var(--wpgh-gap);
 		--wpgh-fill: calc((100cqi - var(--wpgh-aside) - 6 * var(--wpgh-g)) / 7);
 		--wpgh-cell: min(var(--wpgh-size) * 1.5, var(--wpgh-fill));
+		// Squares stop growing before they fill the width; center what's left.
+		justify-content: center;
+	}
+
+	.wpgh-graph__total,
+	.wpgh-graph__legend {
+		justify-content: center;
+		text-align: center;
 	}
 
 	&.has-day-labels .wpgh-graph__body {

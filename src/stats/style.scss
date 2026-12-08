@@ -27,10 +27,13 @@
 }
 
 .wpgh-stat {
-	display: flex;
-	flex-direction: column;
-	justify-content: center;
-	gap: 0.3em;
+	// Every tile shares the grid's rows for number, label and note, so they
+	// line up across tiles even when a label wraps or a note is missing.
+	display: grid;
+	grid-row: span 3;
+	grid-template-rows: subgrid;
+	align-content: start;
+	row-gap: 0.3em;
 	min-width: 0;
 	// Padding eases off in narrow spaces so labels keep room.
 	padding: min(var(--wpgh-tile-pad, 16px), 5cqi);
@@ -44,13 +47,17 @@
 	}
 }
 
+.has-hidden-labels .wpgh-stat {
+	grid-row: span 1;
+}
+
 .is-align-left .wpgh-stat {
 	text-align: left;
 }
 
 // Label sits under the number visually, but stays first for screen readers.
 .wpgh-stat__label {
-	order: 2;
+	grid-row: 2;
 	color: var(--wpgh-tile-label, inherit);
 	font-size: 0.75em;
 	font-weight: 600;
@@ -65,7 +72,8 @@
 
 // Scales with the block's width, between 1.25em and 2em.
 .wpgh-stat__value {
-	order: 1;
+	grid-row: 1;
+	align-self: end;
 	color: var(--wpgh-tile-value, inherit);
 	font-size: clamp(1.25em, 8cqi, 2em);
 	font-weight: 700;
@@ -74,7 +82,7 @@
 }
 
 .wpgh-stat__note {
-	order: 3;
+	grid-row: 3;
 	color: var(--wpgh-tile-label, inherit);
 	font-size: 0.7em;
 	opacity: 0.65;

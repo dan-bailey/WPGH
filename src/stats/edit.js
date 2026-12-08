@@ -4,15 +4,20 @@ import {
 	useSettings,
 } from '@wordpress/block-editor';
 import {
-	BorderControl,
+	BorderControl as StableBorderControl,
 	PanelBody,
 	RangeControl,
 	SelectControl,
+	// Stable name only exists in newer WordPress; fall back for older sites.
+	// eslint-disable-next-line @wordpress/no-unsafe-wp-apis
+	__experimentalBorderControl as ExperimentalBorderControl,
 } from '@wordpress/components';
 import { __ } from '@wordpress/i18n';
 import Preview, { hasUsername } from '../shared/preview';
 import { CheckboxGroup, Toggles, UsernameControl } from '../shared/controls';
 import metadata from './block.json';
+
+const BorderControl = StableBorderControl || ExperimentalBorderControl;
 
 const STATS = [
 	[ 'total', __( 'Total contributions', 'wpgh-blocks' ) ],
@@ -73,8 +78,6 @@ export default function Edit( { attributes, setAttributes } ) {
 						) }
 					</p>
 				</PanelBody>
-			</InspectorControls>
-			<InspectorControls group="styles">
 				<PanelColorSettings
 					title={ __( 'Tile colors', 'wpgh-blocks' ) }
 					enableAlpha
@@ -145,16 +148,18 @@ export default function Edit( { attributes, setAttributes } ) {
 							setAttributes( { tileRadius: value ?? 8 } )
 						}
 					/>
-					<BorderControl
-						__next40pxDefaultSize
-						label={ __( 'Tile border', 'wpgh-blocks' ) }
-						value={ tileBorder }
-						colors={ palette || [] }
-						enableAlpha
-						onChange={ ( value ) =>
-							setAttributes( { tileBorder: value || {} } )
-						}
-					/>
+					<div className="wpgh-field">
+						<BorderControl
+							__next40pxDefaultSize
+							label={ __( 'Tile border', 'wpgh-blocks' ) }
+							value={ tileBorder }
+							colors={ palette || [] }
+							enableAlpha
+							onChange={ ( value ) =>
+								setAttributes( { tileBorder: value || {} } )
+							}
+						/>
+					</div>
 					<SelectControl
 						__nextHasNoMarginBottom
 						__next40pxDefaultSize

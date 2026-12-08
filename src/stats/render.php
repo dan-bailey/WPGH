@@ -148,7 +148,7 @@ if ( '' !== $wpgh_bw ) {
 
 $wpgh_align = isset( $attributes['tileAlign'] ) && 'left' === $attributes['tileAlign'] ? 'left' : 'center';
 ?>
-<div <?php echo wpgh_wrapper_attributes( $attributes, array( 'class' => 'is-align-' . $wpgh_align, 'style' => $wpgh_style ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
+<div <?php echo wpgh_wrapper_attributes( $attributes, array( 'class' => 'is-align-' . $wpgh_align . ( empty( $attributes['showLabels'] ) ? ' has-hidden-labels' : '' ), 'style' => $wpgh_style ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 	<dl class="wpgh-stats">
 		<?php foreach ( $wpgh_shown as $wpgh_key ) : ?>
 			<?php $wpgh_stat = $wpgh_all_stats[ $wpgh_key ]; ?>

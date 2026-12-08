@@ -1,12 +1,19 @@
 import { InspectorControls, useSettings } from '@wordpress/block-editor';
 import {
-	BorderBoxControl,
-	BoxControl,
+	BorderBoxControl as StableBorderBoxControl,
+	BoxControl as StableBoxControl,
+	PanelBody,
 	RangeControl,
-	ToolsPanel,
-	ToolsPanelItem,
+	// Stable names only exist in newer WordPress; fall back for older sites.
+	/* eslint-disable @wordpress/no-unsafe-wp-apis */
+	__experimentalBorderBoxControl as ExperimentalBorderBoxControl,
+	__experimentalBoxControl as ExperimentalBoxControl,
+	/* eslint-enable @wordpress/no-unsafe-wp-apis */
 } from '@wordpress/components';
 import { __ } from '@wordpress/i18n';
+
+const BoxControl = StableBoxControl || ExperimentalBoxControl;
+const BorderBoxControl = StableBorderBoxControl || ExperimentalBorderBoxControl;
 
 const SIDES = [ 'top', 'right', 'bottom', 'left' ];
 
@@ -57,7 +64,7 @@ export function boxStyle( box = {} ) {
 }
 
 /**
- * Margin, padding, border and corner radius, in the block's Styles tab.
+ * Border, corner radius, padding and margin, in the block's Settings tab.
  * Themes without theme.json support (most classic themes) hide WordPress's
  * own spacing and border controls, so the blocks bring their own.
  *
@@ -76,17 +83,9 @@ export function BoxPanel( { box = {}, setAttributes } ) {
 	};
 
 	return (
-		<InspectorControls group="styles">
-			<ToolsPanel
-				label={ __( 'Box', 'wpgh-blocks' ) }
-				resetAll={ () => setAttributes( { box: {} } ) }
-			>
-				<ToolsPanelItem
-					label={ __( 'Border', 'wpgh-blocks' ) }
-					hasValue={ () => !! box.border }
-					onDeselect={ () => set( 'border', undefined ) }
-					isShownByDefault
-				>
+		<InspectorControls>
+			<PanelBody title={ __( 'Border & spacing', 'wpgh-blocks' ) }>
+				<div className="wpgh-field">
 					<BorderBoxControl
 						__next40pxDefaultSize
 						label={ __( 'Border', 'wpgh-blocks' ) }
@@ -95,59 +94,43 @@ export function BoxPanel( { box = {}, setAttributes } ) {
 						enableAlpha
 						onChange={ ( value ) => set( 'border', value ) }
 					/>
-				</ToolsPanelItem>
-				<ToolsPanelItem
-					label={ __( 'Radius', 'wpgh-blocks' ) }
-					hasValue={ () => !! box.radius }
-					onDeselect={ () => set( 'radius', undefined ) }
-					isShownByDefault
-				>
-					<RangeControl
-						__nextHasNoMarginBottom
-						__next40pxDefaultSize
-						label={ __( 'Corner radius (px)', 'wpgh-blocks' ) }
-						min={ 0 }
-						max={ 40 }
-						allowReset
-						value={
-							box.radius ? parseInt( box.radius, 10 ) : undefined
-						}
-						onChange={ ( value ) =>
-							set(
-								'radius',
-								value === undefined ? undefined : value + 'px'
-							)
-						}
-					/>
-				</ToolsPanelItem>
-				<ToolsPanelItem
-					label={ __( 'Padding', 'wpgh-blocks' ) }
-					hasValue={ () => !! box.padding }
-					onDeselect={ () => set( 'padding', undefined ) }
-					isShownByDefault
-				>
+				</div>
+				<RangeControl
+					__nextHasNoMarginBottom
+					__next40pxDefaultSize
+					label={ __( 'Corner radius (px)', 'wpgh-blocks' ) }
+					min={ 0 }
+					max={ 40 }
+					allowReset
+					value={
+						box.radius ? parseInt( box.radius, 10 ) : undefined
+					}
+					onChange={ ( value ) =>
+						set(
+							'radius',
+							value === undefined ? undefined : value + 'px'
+						)
+					}
+				/>
+				<div className="wpgh-field">
 					<BoxControl
 						__next40pxDefaultSize
 						label={ __( 'Padding', 'wpgh-blocks' ) }
 						values={ box.padding }
+						allowReset
 						onChange={ ( value ) => set( 'padding', value ) }
 					/>
-				</ToolsPanelItem>
-				<ToolsPanelItem
-					label={ __( 'Margin', 'wpgh-blocks' ) }
-					hasValue={ () => !! box.margin }
-					onDeselect={ () => set( 'margin', undefined ) }
-					isShownByDefault
-				>
+				</div>
+				<div className="wpgh-field">
 					<BoxControl
 						__next40pxDefaultSize
 						label={ __( 'Margin', 'wpgh-blocks' ) }
 						values={ box.margin }
-						inputProps={ { min: -999 } }
+						allowReset
 						onChange={ ( value ) => set( 'margin', value ) }
 					/>
-				</ToolsPanelItem>
-			</ToolsPanel>
+				</div>
+			</PanelBody>
 		</InspectorControls>
 	);
 }

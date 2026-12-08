@@ -25,7 +25,7 @@ if ( is_wp_error( $wpgh_repo ) ) {
 
 printf(
 	'<div %s>%s</div>',
-	get_block_wrapper_attributes(), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+	wpgh_wrapper_attributes( $attributes ), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 	wpgh_render_repo_card( // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside.
 		$wpgh_repo,
 		array(

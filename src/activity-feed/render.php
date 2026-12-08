@@ -44,10 +44,12 @@ $wpgh_link = static function ( $url, $text ) {
 /**
  * One sentence of HTML describing an event, or '' to skip it.
  */
-$wpgh_describe = static function ( $event ) use ( $wpgh_link ) {
+$wpgh_describe = static function ( $event ) use ( $wpgh_link, $wpgh_login ) {
 	$repo_name = $event['repo']['name'];
 	$repo_url  = 'https://github.com/' . $repo_name;
-	$repo      = $wpgh_link( $repo_url, $repo_name );
+	// The user's own repos read fine without their name in front, and it saves room.
+	$owner = strtok( $repo_name, '/' );
+	$repo  = $wpgh_link( $repo_url, 0 === strcasecmp( $owner, $wpgh_login ) ? substr( $repo_name, strlen( $owner ) + 1 ) : $repo_name );
 	$payload   = isset( $event['payload'] ) ? $event['payload'] : array();
 
 	switch ( $event['type'] ) {
@@ -188,17 +190,19 @@ $wpgh_allowed = array(
 	'code' => array(),
 );
 ?>
-<div <?php echo get_block_wrapper_attributes(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
+<div <?php echo wpgh_wrapper_attributes( $attributes ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 	<ol class="wpgh-activity">
 		<?php foreach ( $wpgh_items as $wpgh_item ) : ?>
 			<li class="wpgh-activity__item">
 				<?php if ( ! empty( $attributes['showIcons'] ) ) : ?>
 					<?php echo wpgh_icon( $wpgh_item['icon'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 				<?php endif; ?>
-				<span class="wpgh-activity__text"><?php echo wp_kses( $wpgh_item['html'], $wpgh_allowed ); ?></span>
-				<?php if ( ! empty( $attributes['showTime'] ) ) : ?>
-					<time class="wpgh-activity__time" datetime="<?php echo esc_attr( $wpgh_item['time'] ); ?>"><?php echo esc_html( wpgh_time_ago( $wpgh_item['time'] ) ); ?></time>
-				<?php endif; ?>
+				<div class="wpgh-activity__body">
+					<span class="wpgh-activity__text"><?php echo wp_kses( $wpgh_item['html'], $wpgh_allowed ); ?></span>
+					<?php if ( ! empty( $attributes['showTime'] ) ) : ?>
+						<time class="wpgh-activity__time" datetime="<?php echo esc_attr( $wpgh_item['time'] ); ?>"><?php echo esc_html( wpgh_time_ago( $wpgh_item['time'] ) ); ?></time>
+					<?php endif; ?>
+				</div>
 			</li>
 		<?php endforeach; ?>
 	</ol>

@@ -28,7 +28,7 @@ $wpgh_title   = $wpgh_release['name'] ? $wpgh_release['name'] : $wpgh_release['t
 $wpgh_notes   = trim( (string) $wpgh_release['descriptionHTML'] );
 $wpgh_assets  = ! empty( $wpgh_release['releaseAssets']['nodes'] ) ? $wpgh_release['releaseAssets']['nodes'] : array();
 ?>
-<div <?php echo get_block_wrapper_attributes(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
+<div <?php echo wpgh_wrapper_attributes( $attributes ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 	<div class="wpgh-release">
 		<header class="wpgh-release__header">
 			<p class="wpgh-release__repo">

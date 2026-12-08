@@ -38,7 +38,7 @@ $wpgh_counts = array(
 	array( 'repo', $wpgh_user['repositories']['totalCount'], _n( 'repository', 'repositories', $wpgh_user['repositories']['totalCount'], 'wpgh-blocks' ) ),
 );
 ?>
-<div <?php echo get_block_wrapper_attributes( array( 'class' => 'is-layout-' . $wpgh_layout ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
+<div <?php echo wpgh_wrapper_attributes( $attributes, array( 'class' => 'is-layout-' . $wpgh_layout ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 	<div class="wpgh-profile">
 		<?php if ( ! empty( $attributes['showAvatar'] ) ) : ?>
 			<img

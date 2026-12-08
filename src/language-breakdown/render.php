@@ -79,7 +79,7 @@ $wpgh_summary = implode(
 
 $wpgh_chart = 'donut' === $attributes['chart'] ? 'donut' : 'bar';
 ?>
-<div <?php echo get_block_wrapper_attributes( array( 'class' => 'is-chart-' . $wpgh_chart ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
+<div <?php echo wpgh_wrapper_attributes( $attributes, array( 'class' => 'is-chart-' . $wpgh_chart ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 	<div class="wpgh-languages">
 		<?php if ( 'donut' === $wpgh_chart ) : ?>
 			<div class="wpgh-languages__donut" role="img" aria-label="<?php echo esc_attr( $wpgh_summary ); ?>" style="background: conic-gradient(<?php echo esc_attr( implode( ', ', $wpgh_stops ) ); ?>)"></div>

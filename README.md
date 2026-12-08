@@ -2,7 +2,7 @@
 
 Gutenberg blocks for showing GitHub activity on a WordPress site: a customizable contribution graph, streak stats, repo and profile cards, a repositories grid, language breakdown, latest release and an activity feed.
 
-All blocks render on the server (`render.php`) with cached GitHub API responses. The editor preview uses the same render, so it always matches the front end. Border, spacing, color, typography and shadow controls come from WordPress block supports.
+All blocks render on the server (`render.php`) with cached GitHub API responses. The editor preview uses the same render, so it always matches the front end. Color, typography and shadow controls come from WordPress block supports. Border, radius, margin and padding come from the plugin's own Box panel (`src/shared/box.js`, rendered by `wpgh_box_style()`), because classic themes hide the core spacing and border controls. Layouts respond to their container's width (CSS container queries), so blocks work in sidebars.
 
 ## Development
 

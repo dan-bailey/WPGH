@@ -6,7 +6,7 @@
 	"title": "GitHub Streak & Stats",
 	"category": "wpgh",
 	"icon": "chart-bar",
-	"description": "Contribution totals and streaks for the last 12 months.",
+	"description": "Contribution totals and streaks for the last 12 months, as a grid of tiles.",
 	"keywords": [ "github", "streak", "stats", "contributions" ],
 	"textdomain": "wpgh-blocks",
 	"attributes": {
@@ -18,14 +18,46 @@
 			"type": "array",
 			"default": [ "total", "current", "longest", "best" ]
 		},
-		"layout": {
-			"type": "string",
-			"enum": [ "row", "list" ],
-			"default": "row"
-		},
 		"showLabels": {
 			"type": "boolean",
 			"default": true
+		},
+		"tileBackground": {
+			"type": "string",
+			"default": ""
+		},
+		"tileValueColor": {
+			"type": "string",
+			"default": ""
+		},
+		"tileLabelColor": {
+			"type": "string",
+			"default": ""
+		},
+		"tileBorder": {
+			"type": "object",
+			"default": {}
+		},
+		"tileRadius": {
+			"type": "number",
+			"default": 8
+		},
+		"tilePadding": {
+			"type": "number",
+			"default": 16
+		},
+		"tileGap": {
+			"type": "number",
+			"default": 12
+		},
+		"tileAlign": {
+			"type": "string",
+			"enum": [ "center", "left" ],
+			"default": "center"
+		},
+		"box": {
+			"type": "object",
+			"default": {}
 		}
 	},
 	"supports": {
@@ -34,26 +66,6 @@
 		"color": {
 			"background": true,
 			"text": true
-		},
-		"spacing": {
-			"margin": true,
-			"padding": true,
-			"__experimentalDefaultControls": {
-				"margin": true,
-				"padding": true
-			}
-		},
-		"__experimentalBorder": {
-			"color": true,
-			"radius": true,
-			"style": true,
-			"width": true,
-			"__experimentalDefaultControls": {
-				"color": true,
-				"radius": true,
-				"style": true,
-				"width": true
-			}
 		},
 		"shadow": true,
 		"typography": {

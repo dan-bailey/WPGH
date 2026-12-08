@@ -36,6 +36,8 @@
 	flex-direction: column;
 	gap: 0.5em;
 	min-width: 0;
+	// Square sizes below are worked out from this box's width (cqi).
+	container: wpgh-graph / inline-size;
 }
 
 .wpgh-graph__total {
@@ -43,65 +45,152 @@
 	font-weight: 600;
 }
 
-// Scroll horizontally on narrow screens, starting at the most recent week.
-.wpgh-graph__scroll {
-	overflow-x: auto;
-	direction: rtl;
-	// rtl would also push a narrow graph to the right edge; keep it on the left.
-	text-align: left;
-	scrollbar-width: thin;
-}
-
+// Horizontal: weeks are columns, days are rows. Squares shrink to fit the
+// width, capped at the chosen size, so the graph never needs to scroll.
 .wpgh-graph__body {
-	display: inline-grid;
-	grid-template-columns: auto;
-	column-gap: 0.5em;
+	// Room taken by the day labels on the left.
+	--wpgh-aside: 0px;
+	// Gaps shrink with the squares so they stay in proportion.
+	--wpgh-g: min(var(--wpgh-gap), 15cqi / var(--wpgh-cols));
+	--wpgh-fill: calc((100cqi - var(--wpgh-aside) - (var(--wpgh-cols) - 1) * var(--wpgh-g)) / var(--wpgh-cols));
+	--wpgh-cell: min(var(--wpgh-size), var(--wpgh-fill));
+	display: grid;
+	grid-template-columns: var(--wpgh-aside) auto;
+	grid-template-rows: auto auto;
 	row-gap: 0.25em;
-	direction: ltr;
+	font-size: 0.85em;
 }
 
 .has-day-labels .wpgh-graph__body {
-	grid-template-columns: auto auto;
+	--wpgh-aside: 2.5em;
+}
+
+.is-fit .wpgh-graph__body {
+	--wpgh-cell: var(--wpgh-fill);
 }
 
 .wpgh-graph__months {
 	display: grid;
 	grid-row: 1;
-	grid-column: -2;
-	grid-template-columns: repeat(var(--wpgh-cols), var(--wpgh-size));
-	column-gap: var(--wpgh-gap);
-	font-size: 0.85em;
+	grid-column: 2;
+	grid-template-columns: repeat(var(--wpgh-cols), var(--wpgh-cell));
+	column-gap: var(--wpgh-g);
+	line-height: 1.2;
 	white-space: nowrap;
+
+	span {
+		grid-column: var(--wpgh-at) / span var(--wpgh-span);
+	}
 }
 
 .wpgh-graph__days {
 	display: grid;
 	grid-row: 2;
 	grid-column: 1;
-	grid-template-rows: repeat(7, 1fr);
-	row-gap: var(--wpgh-gap);
-	font-size: 0.85em;
+	grid-template-rows: repeat(7, var(--wpgh-cell));
+	row-gap: var(--wpgh-g);
+	// Labels shrink with tiny squares so they don't overlap.
+	font-size: min(1em, var(--wpgh-cell) * 1.6);
 
 	span {
 		display: flex;
 		align-items: center;
 		line-height: 1;
+		white-space: nowrap;
 	}
 }
 
 .wpgh-graph__cells {
 	display: grid;
 	grid-row: 2;
-	grid-column: -2;
-	grid-template-rows: repeat(7, var(--wpgh-size));
-	grid-auto-columns: var(--wpgh-size);
+	grid-column: 2;
+	grid-template-rows: repeat(7, var(--wpgh-cell));
+	grid-auto-columns: var(--wpgh-cell);
 	grid-auto-flow: column;
-	gap: var(--wpgh-gap);
+	gap: var(--wpgh-g);
+}
+
+// Vertical: weeks are rows, days are columns, read top to bottom. Suits
+// tall, narrow spaces. Squares may grow to 1.5x the size to fill the width.
+@mixin vertical {
+
+	.wpgh-graph__body {
+		--wpgh-g: var(--wpgh-gap);
+		--wpgh-fill: calc((100cqi - var(--wpgh-aside) - 6 * var(--wpgh-g)) / 7);
+		--wpgh-cell: min(var(--wpgh-size) * 1.5, var(--wpgh-fill));
+	}
+
+	&.has-day-labels .wpgh-graph__body {
+		--wpgh-aside: 0px;
+	}
+
+	&.has-month-labels .wpgh-graph__body {
+		--wpgh-aside: 2.75em;
+	}
+
+	&.is-fit .wpgh-graph__body {
+		--wpgh-cell: var(--wpgh-fill);
+	}
+
+	.wpgh-graph__months {
+		grid-row: 2;
+		grid-column: 1;
+		grid-template-rows: repeat(var(--wpgh-cols), var(--wpgh-cell));
+		grid-template-columns: none;
+		row-gap: var(--wpgh-g);
+
+		span {
+			grid-column: auto;
+			grid-row: var(--wpgh-at) / span var(--wpgh-span);
+		}
+	}
+
+	.wpgh-graph__days {
+		grid-row: 1;
+		grid-column: 2;
+		grid-template-rows: none;
+		grid-template-columns: repeat(7, var(--wpgh-cell));
+		column-gap: var(--wpgh-g);
+
+		span {
+			justify-content: center;
+			// Single letters fit over narrow columns.
+			max-width: var(--wpgh-cell);
+			overflow: visible;
+		}
+	}
+
+	.wpgh-graph__cells {
+		grid-template-rows: none;
+		grid-template-columns: repeat(7, var(--wpgh-cell));
+		grid-auto-rows: var(--wpgh-cell);
+		grid-auto-columns: auto;
+		grid-auto-flow: row;
+	}
+}
+
+.is-orientation-vertical {
+	@include vertical;
+}
+
+// "Automatic" goes vertical once horizontal squares would get too small.
+@container wpgh-graph (max-width: 420px) {
+
+	.is-orientation-auto.is-weeks-l {
+		@include vertical;
+	}
+}
+
+@container wpgh-graph (max-width: 300px) {
+
+	.is-orientation-auto.is-weeks-m {
+		@include vertical;
+	}
 }
 
 .wpgh-graph__cell {
 	display: block;
-	border-radius: var(--wpgh-radius);
+	border-radius: min(var(--wpgh-radius), var(--wpgh-cell, 99px) / 2);
 	background: var(--wpgh-l0);
 	outline: 1px solid rgba(27, 31, 35, 0.06);
 	outline-offset: -1px;
@@ -131,12 +220,13 @@
 	display: flex;
 	align-items: center;
 	justify-content: flex-end;
-	gap: var(--wpgh-gap);
+	flex-wrap: wrap;
+	gap: 3px;
 	font-size: 0.85em;
 
 	.wpgh-graph__cell {
-		width: min(var(--wpgh-size), 14px);
-		height: min(var(--wpgh-size), 14px);
+		width: min(var(--wpgh-size), 12px);
+		height: min(var(--wpgh-size), 12px);
 	}
 
 	> span:first-child {
@@ -145,41 +235,5 @@
 
 	> span:last-child {
 		margin-left: 0.25em;
-	}
-}
-
-// "Stretch to fill width": squares share the available width and stay square.
-.is-fit {
-
-	.wpgh-graph__scroll {
-		overflow: visible;
-	}
-
-	.wpgh-graph__body {
-		display: grid;
-		width: 100%;
-	}
-
-	&.has-day-labels .wpgh-graph__body {
-		grid-template-columns: auto minmax(0, 1fr);
-	}
-
-	.wpgh-graph__months {
-		grid-template-columns: repeat(var(--wpgh-cols), minmax(0, 1fr));
-	}
-
-	.wpgh-graph__cells {
-		grid-template-rows: repeat(7, auto);
-		grid-template-columns: repeat(var(--wpgh-cols), minmax(0, 1fr));
-		grid-auto-columns: unset;
-	}
-
-	.wpgh-graph__cells .wpgh-graph__cell {
-		aspect-ratio: 1;
-	}
-
-	.wpgh-graph__legend .wpgh-graph__cell {
-		width: 12px;
-		height: 12px;
 	}
 }

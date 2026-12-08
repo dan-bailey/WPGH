@@ -88,6 +88,7 @@ export default function Edit( { attributes, setAttributes } ) {
 		endDate,
 		colorScheme,
 		customColors,
+		orientation,
 		squareSize,
 		squareGap,
 		squareRadius,
@@ -213,11 +214,44 @@ export default function Edit( { attributes, setAttributes } ) {
 								/>
 							</div>
 						) ) }
+					<SelectControl
+						__nextHasNoMarginBottom
+						__next40pxDefaultSize
+						label={ __( 'Orientation', 'wpgh-blocks' ) }
+						help={ __(
+							'Automatic lays weeks out in columns, and switches to rows in narrow spaces such as sidebars.',
+							'wpgh-blocks'
+						) }
+						value={ orientation }
+						options={ [
+							{
+								value: 'auto',
+								label: __( 'Automatic', 'wpgh-blocks' ),
+							},
+							{
+								value: 'horizontal',
+								label: __(
+									'Horizontal (weeks in columns)',
+									'wpgh-blocks'
+								),
+							},
+							{
+								value: 'vertical',
+								label: __(
+									'Vertical (weeks in rows)',
+									'wpgh-blocks'
+								),
+							},
+						] }
+						onChange={ ( value ) =>
+							setAttributes( { orientation: value } )
+						}
+					/>
 					<ToggleControl
 						__nextHasNoMarginBottom
 						label={ __( 'Stretch to fill width', 'wpgh-blocks' ) }
 						help={ __(
-							'Squares grow to fill the block instead of using a fixed size.',
+							'Squares grow to fill the block instead of stopping at a maximum size.',
 							'wpgh-blocks'
 						) }
 						checked={ fitWidth }
@@ -229,7 +263,14 @@ export default function Edit( { attributes, setAttributes } ) {
 						<RangeControl
 							__nextHasNoMarginBottom
 							__next40pxDefaultSize
-							label={ __( 'Square size (px)', 'wpgh-blocks' ) }
+							label={ __(
+								'Maximum square size (px)',
+								'wpgh-blocks'
+							) }
+							help={ __(
+								'Squares shrink to fit narrower spaces.',
+								'wpgh-blocks'
+							) }
 							min={ 6 }
 							max={ 40 }
 							value={ squareSize }
@@ -320,6 +361,7 @@ export default function Edit( { attributes, setAttributes } ) {
 			<Preview
 				name={ metadata.name }
 				attributes={ attributes }
+				setAttributes={ setAttributes }
 				icon="grid-view"
 				label={ metadata.title }
 				ready={ hasUsername( username ) }

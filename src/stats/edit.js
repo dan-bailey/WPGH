@@ -1,5 +1,14 @@
-import { InspectorControls } from '@wordpress/block-editor';
-import { PanelBody, SelectControl } from '@wordpress/components';
+import {
+	InspectorControls,
+	PanelColorSettings,
+	useSettings,
+} from '@wordpress/block-editor';
+import {
+	BorderControl,
+	PanelBody,
+	RangeControl,
+	SelectControl,
+} from '@wordpress/components';
 import { __ } from '@wordpress/i18n';
 import Preview, { hasUsername } from '../shared/preview';
 import { CheckboxGroup, Toggles, UsernameControl } from '../shared/controls';
@@ -15,7 +24,19 @@ const STATS = [
 ];
 
 export default function Edit( { attributes, setAttributes } ) {
-	const { username, stats, layout } = attributes;
+	const {
+		username,
+		stats,
+		tileBackground,
+		tileValueColor,
+		tileLabelColor,
+		tileBorder,
+		tileRadius,
+		tilePadding,
+		tileGap,
+		tileAlign,
+	} = attributes;
+	const [ palette ] = useSettings( 'color.palette' );
 
 	return (
 		<>
@@ -35,25 +56,6 @@ export default function Edit( { attributes, setAttributes } ) {
 							setAttributes( { stats: value } )
 						}
 					/>
-					<SelectControl
-						__nextHasNoMarginBottom
-						__next40pxDefaultSize
-						label={ __( 'Layout', 'wpgh-blocks' ) }
-						value={ layout }
-						options={ [
-							{
-								value: 'row',
-								label: __( 'Tiles', 'wpgh-blocks' ),
-							},
-							{
-								value: 'list',
-								label: __( 'List', 'wpgh-blocks' ),
-							},
-						] }
-						onChange={ ( value ) =>
-							setAttributes( { layout: value } )
-						}
-					/>
 					<Toggles
 						attributes={ attributes }
 						setAttributes={ setAttributes }
@@ -64,11 +66,120 @@ export default function Edit( { attributes, setAttributes } ) {
 							],
 						] }
 					/>
+					<p className="components-base-control__help">
+						{ __(
+							'Tiles sit in one row when there’s room, and two per row in narrow spaces such as sidebars.',
+							'wpgh-blocks'
+						) }
+					</p>
+				</PanelBody>
+			</InspectorControls>
+			<InspectorControls group="styles">
+				<PanelColorSettings
+					title={ __( 'Tile colors', 'wpgh-blocks' ) }
+					enableAlpha
+					colorSettings={ [
+						{
+							label: __( 'Tile background', 'wpgh-blocks' ),
+							value: tileBackground,
+							onChange: ( value ) =>
+								setAttributes( {
+									tileBackground: value || '',
+								} ),
+						},
+						{
+							label: __( 'Numbers', 'wpgh-blocks' ),
+							value: tileValueColor,
+							onChange: ( value ) =>
+								setAttributes( {
+									tileValueColor: value || '',
+								} ),
+						},
+						{
+							label: __( 'Labels', 'wpgh-blocks' ),
+							value: tileLabelColor,
+							onChange: ( value ) =>
+								setAttributes( {
+									tileLabelColor: value || '',
+								} ),
+						},
+					] }
+				/>
+				<PanelBody title={ __( 'Tiles', 'wpgh-blocks' ) }>
+					<RangeControl
+						__nextHasNoMarginBottom
+						__next40pxDefaultSize
+						label={ __(
+							'Space between tiles (px)',
+							'wpgh-blocks'
+						) }
+						min={ 0 }
+						max={ 64 }
+						value={ tileGap }
+						onChange={ ( value ) =>
+							setAttributes( { tileGap: value ?? 12 } )
+						}
+					/>
+					<RangeControl
+						__nextHasNoMarginBottom
+						__next40pxDefaultSize
+						label={ __(
+							'Padding inside tiles (px)',
+							'wpgh-blocks'
+						) }
+						min={ 0 }
+						max={ 64 }
+						value={ tilePadding }
+						onChange={ ( value ) =>
+							setAttributes( { tilePadding: value ?? 16 } )
+						}
+					/>
+					<RangeControl
+						__nextHasNoMarginBottom
+						__next40pxDefaultSize
+						label={ __( 'Corner radius (px)', 'wpgh-blocks' ) }
+						min={ 0 }
+						max={ 40 }
+						value={ tileRadius }
+						onChange={ ( value ) =>
+							setAttributes( { tileRadius: value ?? 8 } )
+						}
+					/>
+					<BorderControl
+						__next40pxDefaultSize
+						label={ __( 'Tile border', 'wpgh-blocks' ) }
+						value={ tileBorder }
+						colors={ palette || [] }
+						enableAlpha
+						onChange={ ( value ) =>
+							setAttributes( { tileBorder: value || {} } )
+						}
+					/>
+					<SelectControl
+						__nextHasNoMarginBottom
+						__next40pxDefaultSize
+						label={ __( 'Text alignment', 'wpgh-blocks' ) }
+						value={ tileAlign }
+						options={ [
+							{
+								value: 'center',
+								label: __( 'Center', 'wpgh-blocks' ),
+							},
+							{
+								value: 'left',
+								label: __( 'Left', 'wpgh-blocks' ),
+							},
+						] }
+						onChange={ ( value ) =>
+							setAttributes( { tileAlign: value } )
+						}
+					/>
 				</PanelBody>
 			</InspectorControls>
 			<Preview
 				name={ metadata.name }
 				attributes={ attributes }
+				setAttributes={ setAttributes }
 				icon={ metadata.icon }
 				label={ metadata.title }
 				ready={ hasUsername( username ) && stats.length > 0 }

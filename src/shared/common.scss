@@ -77,3 +77,11 @@
 		margin-bottom: 8px;
 	}
 }
+
+// Themes often set heading margins with selectors like ".entry-content h3";
+// these outrank them so titles sit where the block puts them.
+.wpgh-repo .wpgh-repo__title,
+.wpgh-profile .wpgh-profile__name,
+.wpgh-release .wpgh-release__title {
+	margin: 0;
+}

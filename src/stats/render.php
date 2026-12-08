@@ -113,17 +113,45 @@ $wpgh_all_stats = array(
 	),
 );
 
-$wpgh_layout = ( isset( $attributes['layout'] ) && 'list' === $attributes['layout'] ) ? 'list' : 'row';
+$wpgh_shown = array_values( array_intersect( (array) $attributes['stats'], array_keys( $wpgh_all_stats ) ) );
+$wpgh_count = count( $wpgh_shown );
+
+// One row of up to four when wide; five or six make two rows of three.
+// The stylesheet drops to two columns in narrow spaces such as sidebars.
+$wpgh_wide_cols = $wpgh_count > 4 ? 3 : max( 1, $wpgh_count );
+
+$wpgh_style = sprintf(
+	'--wpgh-tiles:%d;--wpgh-tile-gap:%dpx;--wpgh-tile-pad:%dpx;--wpgh-tile-radius:%dpx;',
+	$wpgh_wide_cols,
+	max( 0, min( 64, (int) $attributes['tileGap'] ) ),
+	max( 0, min( 64, (int) $attributes['tilePadding'] ) ),
+	max( 0, min( 40, (int) $attributes['tileRadius'] ) )
+);
+$wpgh_tile_vars = array(
+	'tileBackground' => '--wpgh-tile-bg',
+	'tileValueColor' => '--wpgh-tile-value',
+	'tileLabelColor' => '--wpgh-tile-label',
+);
+foreach ( $wpgh_tile_vars as $wpgh_attr => $wpgh_var ) {
+	$wpgh_color = isset( $attributes[ $wpgh_attr ] ) ? wpgh_box_value( $attributes[ $wpgh_attr ], 'color' ) : '';
+	if ( '' !== $wpgh_color ) {
+		$wpgh_style .= "{$wpgh_var}:{$wpgh_color};";
+	}
+}
+$wpgh_border = isset( $attributes['tileBorder'] ) && is_array( $attributes['tileBorder'] ) ? $attributes['tileBorder'] : array();
+$wpgh_bw     = isset( $wpgh_border['width'] ) ? wpgh_box_value( $wpgh_border['width'], 'length' ) : '';
+$wpgh_bs     = isset( $wpgh_border['style'] ) ? wpgh_box_value( $wpgh_border['style'], 'style' ) : '';
+$wpgh_bc     = isset( $wpgh_border['color'] ) ? wpgh_box_value( $wpgh_border['color'], 'color' ) : '';
+if ( '' !== $wpgh_bw ) {
+	$wpgh_style .= sprintf( '--wpgh-tile-border:%s %s %s;', $wpgh_bw, $wpgh_bs ? $wpgh_bs : 'solid', $wpgh_bc ? $wpgh_bc : 'currentcolor' );
+}
+
+$wpgh_align = isset( $attributes['tileAlign'] ) && 'left' === $attributes['tileAlign'] ? 'left' : 'center';
 ?>
-<div <?php echo get_block_wrapper_attributes( array( 'class' => 'is-layout-' . $wpgh_layout ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
+<div <?php echo wpgh_wrapper_attributes( $attributes, array( 'class' => 'is-align-' . $wpgh_align, 'style' => $wpgh_style ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 	<dl class="wpgh-stats">
-		<?php foreach ( (array) $attributes['stats'] as $wpgh_key ) : ?>
-			<?php
-			if ( ! isset( $wpgh_all_stats[ $wpgh_key ] ) ) {
-				continue;
-			}
-			$wpgh_stat = $wpgh_all_stats[ $wpgh_key ];
-			?>
+		<?php foreach ( $wpgh_shown as $wpgh_key ) : ?>
+			<?php $wpgh_stat = $wpgh_all_stats[ $wpgh_key ]; ?>
 			<div class="wpgh-stat wpgh-stat--<?php echo esc_attr( $wpgh_key ); ?>">
 				<dt class="<?php echo empty( $attributes['showLabels'] ) ? 'wpgh-screen-reader-text' : 'wpgh-stat__label'; ?>"><?php echo esc_html( $wpgh_stat['label'] ); ?></dt>
 				<dd class="wpgh-stat__value"><?php echo esc_html( $wpgh_stat['value'] ); ?></dd>

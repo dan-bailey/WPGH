@@ -317,29 +317,51 @@ $wpgh_cases = array(
 	'languages donut'         => array( 'wpgh/language-breakdown', array( 'chart' => 'donut' ) ),
 	'release'                 => array( 'wpgh/latest-release', array( 'repo' => 'octocat/hello-world' ) ),
 	'activity'                => array( 'wpgh/activity-feed', array() ),
-	'block styles applied'    => array(
+	'box styles applied'      => array(
 		'wpgh/repo-card',
 		array(
-			'repo'  => 'octocat/hello-world',
-			'style' => array(
+			'repo' => 'octocat/hello-world',
+			'box'  => array(
 				'border'  => array(
 					'top'    => array(
 						'width' => '3px',
 						'color' => '#ff0000',
 						'style' => 'dashed',
 					),
-					'radius' => '8px',
-				),
-				'spacing' => array(
-					'padding' => array(
-						'top'    => '10px',
-						'right'  => '20px',
-						'bottom' => '30px',
-						'left'   => '40px',
+					'bottom' => array(
+						'width' => '1px',
+						'color' => 'red;background:url(x)',
 					),
-					'margin'  => array( 'top' => '5px' ),
 				),
+				'radius'  => '8px',
+				'padding' => array(
+					'top'    => '10px',
+					'right'  => '20px',
+					'bottom' => '30px',
+					'left'   => 'calc(1px);color:red',
+				),
+				'margin'  => array( 'top' => '-5px' ),
 			),
+		),
+	),
+	'stats tiles styled'      => array(
+		'wpgh/stats',
+		array(
+			'tileBackground' => '#112233',
+			'tileValueColor' => 'expression(alert(1))',
+			'tileBorder'     => array(
+				'width' => '2px',
+				'color' => '#abcdef',
+			),
+			'tileGap'        => 999,
+			'tileAlign'      => 'left',
+		),
+	),
+	'graph vertical'          => array(
+		'wpgh/contribution-graph',
+		array(
+			'orientation'   => 'vertical',
+			'showDayLabels' => true,
 		),
 	),
 );
@@ -357,6 +379,13 @@ foreach ( $wpgh_cases as $wpgh_label => $wpgh_case ) {
 	);
 	$wpgh_text = trim( preg_replace( '/\s+/', ' ', wp_strip_all_tags( $wpgh_out ) ) );
 	printf( "%-26s %6d bytes  %s\n", $wpgh_label, strlen( $wpgh_out ), mb_substr( $wpgh_text, 0, 90 ) );
+	if ( preg_match( '/style="([^"]*)"/', $wpgh_out, $wpgh_m ) && preg_match( '/^(box|stats tiles)/', $wpgh_label ) ) {
+		echo '  style: ' . $wpgh_m[1] . "\n";
+	}
+	if ( preg_match( '/url\(|expression|calc\(|color:red/i', $wpgh_out ) ) {
+		echo "  !! unsanitized CSS in output\n";
+		$GLOBALS['wpgh_smoke_failures'] = ( $GLOBALS['wpgh_smoke_failures'] ?? 0 ) + 1;
+	}
 	if ( false !== stripos( $wpgh_out, '<script' ) ) {
 		echo "  !! unescaped <script> in output\n";
 		$GLOBALS['wpgh_smoke_failures'] = ( $GLOBALS['wpgh_smoke_failures'] ?? 0 ) + 1;

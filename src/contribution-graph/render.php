@@ -88,12 +88,31 @@ for ( $wpgh_day = $wpgh_start; $wpgh_day <= $wpgh_end; $wpgh_day = $wpgh_day->mo
 
 $wpgh_columns = (int) ceil( count( $wpgh_cells ) / 7 );
 
-$wpgh_classes = array( 'is-scheme-' . sanitize_html_class( $wpgh_scheme ) );
+$wpgh_orientation = isset( $attributes['orientation'] ) && in_array( $attributes['orientation'], array( 'horizontal', 'vertical' ), true ) ? $attributes['orientation'] : 'auto';
+
+// "Automatic" turns vertical when the squares would get too small, which
+// depends on how many weeks there are; the stylesheet keys off these sizes.
+if ( $wpgh_columns > 27 ) {
+	$wpgh_weeks = 'l';
+} elseif ( $wpgh_columns > 14 ) {
+	$wpgh_weeks = 'm';
+} else {
+	$wpgh_weeks = 's';
+}
+
+$wpgh_classes = array(
+	'is-scheme-' . sanitize_html_class( $wpgh_scheme ),
+	'is-orientation-' . $wpgh_orientation,
+	'is-weeks-' . $wpgh_weeks,
+);
 if ( ! empty( $attributes['fitWidth'] ) ) {
 	$wpgh_classes[] = 'is-fit';
 }
 if ( ! empty( $attributes['showDayLabels'] ) ) {
 	$wpgh_classes[] = 'has-day-labels';
+}
+if ( ! empty( $attributes['showMonthLabels'] ) ) {
+	$wpgh_classes[] = 'has-month-labels';
 }
 
 $wpgh_summary = sprintf(
@@ -109,7 +128,7 @@ $wpgh_day_names = $wpgh_monday_first
 	? array( __( 'Mon', 'wpgh-blocks' ), '', __( 'Wed', 'wpgh-blocks' ), '', __( 'Fri', 'wpgh-blocks' ), '', '' )
 	: array( '', __( 'Mon', 'wpgh-blocks' ), '', __( 'Wed', 'wpgh-blocks' ), '', __( 'Fri', 'wpgh-blocks' ), '' );
 ?>
-<div <?php echo get_block_wrapper_attributes( array( 'class' => implode( ' ', $wpgh_classes ), 'style' => $wpgh_style ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
+<div <?php echo wpgh_wrapper_attributes( $attributes, array( 'class' => implode( ' ', $wpgh_classes ), 'style' => $wpgh_style ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 	<div class="wpgh-graph" style="--wpgh-cols:<?php echo (int) $wpgh_columns; ?>">
 		<?php if ( ! empty( $attributes['showTotal'] ) ) : ?>
 			<p class="wpgh-graph__total">
@@ -125,40 +144,38 @@ $wpgh_day_names = $wpgh_monday_first
 			</p>
 		<?php endif; ?>
 
-		<div class="wpgh-graph__scroll">
-			<div class="wpgh-graph__body">
-				<?php if ( ! empty( $attributes['showMonthLabels'] ) ) : ?>
-					<div class="wpgh-graph__months" aria-hidden="true">
-						<?php
-						$wpgh_cols = array_keys( $wpgh_months );
-						foreach ( $wpgh_cols as $wpgh_n => $wpgh_col ) {
-							$wpgh_span = ( isset( $wpgh_cols[ $wpgh_n + 1 ] ) ? $wpgh_cols[ $wpgh_n + 1 ] : $wpgh_columns ) - $wpgh_col;
-							// Skip labels squeezed between two others; the last one may run past the edge.
-							if ( $wpgh_span < 2 && isset( $wpgh_cols[ $wpgh_n + 1 ] ) ) {
-								continue;
-							}
-							printf(
-								'<span style="grid-column:%d / span %d">%s</span>',
-								(int) $wpgh_col + 1,
-								(int) $wpgh_span,
-								esc_html( $wpgh_months[ $wpgh_col ] )
-							);
+		<div class="wpgh-graph__body">
+			<?php if ( ! empty( $attributes['showMonthLabels'] ) ) : ?>
+				<div class="wpgh-graph__months" aria-hidden="true">
+					<?php
+					$wpgh_cols = array_keys( $wpgh_months );
+					foreach ( $wpgh_cols as $wpgh_n => $wpgh_col ) {
+						$wpgh_span = ( isset( $wpgh_cols[ $wpgh_n + 1 ] ) ? $wpgh_cols[ $wpgh_n + 1 ] : $wpgh_columns ) - $wpgh_col;
+						// Skip labels squeezed between two others; the last one may run past the edge.
+						if ( $wpgh_span < 2 && isset( $wpgh_cols[ $wpgh_n + 1 ] ) ) {
+							continue;
 						}
-						?>
-					</div>
-				<?php endif; ?>
-
-				<?php if ( ! empty( $attributes['showDayLabels'] ) ) : ?>
-					<div class="wpgh-graph__days" aria-hidden="true">
-						<?php foreach ( $wpgh_day_names as $wpgh_name ) : ?>
-							<span><?php echo esc_html( $wpgh_name ); ?></span>
-						<?php endforeach; ?>
-					</div>
-				<?php endif; ?>
-
-				<div class="wpgh-graph__cells" role="img" aria-label="<?php echo esc_attr( $wpgh_summary ); ?>">
-					<?php echo implode( '', $wpgh_cells ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- built and escaped above. ?>
+						printf(
+							'<span style="--wpgh-at:%d;--wpgh-span:%d">%s</span>',
+							(int) $wpgh_col + 1,
+							(int) $wpgh_span,
+							esc_html( $wpgh_months[ $wpgh_col ] )
+						);
+					}
+					?>
 				</div>
+			<?php endif; ?>
+
+			<?php if ( ! empty( $attributes['showDayLabels'] ) ) : ?>
+				<div class="wpgh-graph__days" aria-hidden="true">
+					<?php foreach ( $wpgh_day_names as $wpgh_name ) : ?>
+						<span><?php echo esc_html( $wpgh_name ); ?></span>
+					<?php endforeach; ?>
+				</div>
+			<?php endif; ?>
+
+			<div class="wpgh-graph__cells" role="img" aria-label="<?php echo esc_attr( $wpgh_summary ); ?>">
+				<?php echo implode( '', $wpgh_cells ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- built and escaped above. ?>
 			</div>
 		</div>
 

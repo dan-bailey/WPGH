@@ -1,24 +1,39 @@
 @use "../shared/common";
 
+.wp-block-wpgh-activity-feed {
+	container-type: inline-size;
+}
+
 .wpgh-activity {
 	display: flex;
 	flex-direction: column;
-	gap: 0.6em;
 	margin: 0;
 	padding: 0;
 	list-style: none;
+	line-height: 1.45;
 }
 
+// Icon in its own column so wrapped lines stay aligned with the text.
 .wpgh-activity__item {
 	display: flex;
-	align-items: baseline;
-	flex-wrap: wrap;
-	gap: 0.15em 0.6em;
+	align-items: flex-start;
+	gap: 0.6em;
 	margin: 0;
-	line-height: 1.45;
+	padding: 0.5em 0;
+	border-top: 1px solid color-mix(in srgb, currentcolor 12%, transparent);
 
-	.wpgh-icon {
-		align-self: center;
+	&:first-child {
+		padding-top: 0;
+		border-top: 0;
+	}
+
+	&:last-child {
+		padding-bottom: 0;
+	}
+
+	> .wpgh-icon {
+		// Line up with the first line of text.
+		margin-top: 0.225em;
 		opacity: 0.6;
 	}
 
@@ -27,17 +42,38 @@
 		border-radius: 4px;
 		background: color-mix(in srgb, currentcolor 10%, transparent);
 		font-size: 0.85em;
+		overflow-wrap: anywhere;
 	}
 }
 
-.wpgh-activity__text {
-	flex: 1 1 14em;
+// Narrow: time under the text. Wide: time at the right edge.
+.wpgh-activity__body {
+	display: flex;
+	flex: 1;
+	flex-direction: column;
 	min-width: 0;
-	overflow-wrap: anywhere;
+}
+
+.wpgh-activity__text {
+	min-width: 0;
+	overflow-wrap: break-word;
 }
 
 .wpgh-activity__time {
 	font-size: 0.8em;
 	white-space: nowrap;
 	opacity: 0.65;
+}
+
+@container (min-width: 32em) {
+
+	.wpgh-activity__body {
+		flex-direction: row;
+		align-items: baseline;
+		gap: 1em;
+	}
+
+	.wpgh-activity__text {
+		flex: 1;
+	}
 }

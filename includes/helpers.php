@@ -237,3 +237,90 @@ function wpgh_render_repo_card( $repo, $show ) {
 	<?php
 	return ob_get_clean();
 }
+
+/**
+ * A CSS length, color or keyword from the Box panel, or '' if it isn't one we expect.
+ *
+ * @param mixed  $value Raw value.
+ * @param string $kind  'length', 'color' or 'style'.
+ * @return string
+ */
+function wpgh_box_value( $value, $kind ) {
+	$value = is_string( $value ) || is_numeric( $value ) ? trim( (string) $value ) : '';
+	if ( '' === $value ) {
+		return '';
+	}
+	switch ( $kind ) {
+		case 'length':
+			return preg_match( '/^-?(\d+|\d*\.\d+)(px|em|rem|%|vw|vh|ch)?$/', $value ) ? $value : '';
+		case 'color':
+			return preg_match( '/^(#[0-9a-f]{3,8}|(rgb|hsl)a?\([\d\s.,%\/]+\)|var\(--wp--preset--color--[a-z0-9-]+\)|transparent|currentcolor)$/i', $value ) ? $value : '';
+		case 'style':
+			return in_array( $value, array( 'solid', 'dashed', 'dotted', 'double', 'none' ), true ) ? $value : '';
+	}
+	return '';
+}
+
+/**
+ * Inline CSS for the block's Box settings: margin, padding, border and radius.
+ * The editor builds the same rules in src/shared/box.js.
+ *
+ * @param array $attributes Block attributes.
+ * @return string
+ */
+function wpgh_box_style( $attributes ) {
+	$box   = isset( $attributes['box'] ) && is_array( $attributes['box'] ) ? $attributes['box'] : array();
+	$sides = array( 'top', 'right', 'bottom', 'left' );
+	$css   = '';
+
+	foreach ( array( 'margin', 'padding' ) as $prop ) {
+		foreach ( $sides as $side ) {
+			$value = isset( $box[ $prop ][ $side ] ) ? wpgh_box_value( $box[ $prop ][ $side ], 'length' ) : '';
+			if ( '' !== $value ) {
+				$css .= "{$prop}-{$side}:{$value};";
+			}
+		}
+	}
+
+	// The border control stores either one border for all sides or one per side.
+	$border = isset( $box['border'] ) && is_array( $box['border'] ) ? $box['border'] : array();
+	foreach ( $sides as $side ) {
+		$edge  = isset( $border[ $side ] ) && is_array( $border[ $side ] ) ? $border[ $side ] : $border;
+		$width = isset( $edge['width'] ) ? wpgh_box_value( $edge['width'], 'length' ) : '';
+		$color = isset( $edge['color'] ) ? wpgh_box_value( $edge['color'], 'color' ) : '';
+		$style = isset( $edge['style'] ) ? wpgh_box_value( $edge['style'], 'style' ) : '';
+		if ( '' !== $width ) {
+			$css .= "border-{$side}-width:{$width};";
+			// A width with no style would draw nothing.
+			$style = '' !== $style ? $style : 'solid';
+		}
+		if ( '' !== $style ) {
+			$css .= "border-{$side}-style:{$style};";
+		}
+		if ( '' !== $color ) {
+			$css .= "border-{$side}-color:{$color};";
+		}
+	}
+
+	$radius = isset( $box['radius'] ) ? wpgh_box_value( $box['radius'], 'length' ) : '';
+	if ( '' !== $radius ) {
+		$css .= "border-radius:{$radius};";
+	}
+
+	return $css;
+}
+
+/**
+ * get_block_wrapper_attributes() plus the Box settings.
+ *
+ * @param array $attributes Block attributes.
+ * @param array $extra      Extra 'class' and 'style'.
+ * @return string
+ */
+function wpgh_wrapper_attributes( $attributes, $extra = array() ) {
+	$style = wpgh_box_style( $attributes ) . ( isset( $extra['style'] ) ? $extra['style'] : '' );
+	if ( '' !== $style ) {
+		$extra['style'] = $style;
+	}
+	return get_block_wrapper_attributes( $extra );
+}

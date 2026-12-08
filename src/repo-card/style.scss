@@ -1,2 +1,9 @@
 @use "../shared/common";
 @use "../shared/repo-card";
+
+// Same card look as the Repositories grid. The Box panel overrides any of it.
+.wp-block-wpgh-repo-card {
+	padding: 1em;
+	border: 1px solid color-mix(in srgb, currentcolor 18%, transparent);
+	border-radius: 6px;
+}

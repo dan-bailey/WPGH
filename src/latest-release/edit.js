@@ -75,6 +75,7 @@ export default function Edit( { attributes, setAttributes } ) {
 			<Preview
 				name={ metadata.name }
 				attributes={ attributes }
+				setAttributes={ setAttributes }
 				icon={ metadata.icon }
 				label={ metadata.title }
 				ready={ isRepo( repo ) }

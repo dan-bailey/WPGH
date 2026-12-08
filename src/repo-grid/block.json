@@ -50,6 +50,10 @@
 		"showUpdated": {
 			"type": "boolean",
 			"default": false
+		},
+		"box": {
+			"type": "object",
+			"default": {}
 		}
 	},
 	"supports": {
@@ -58,26 +62,6 @@
 		"color": {
 			"background": true,
 			"text": true
-		},
-		"spacing": {
-			"margin": true,
-			"padding": true,
-			"__experimentalDefaultControls": {
-				"margin": true,
-				"padding": true
-			}
-		},
-		"__experimentalBorder": {
-			"color": true,
-			"radius": true,
-			"style": true,
-			"width": true,
-			"__experimentalDefaultControls": {
-				"color": true,
-				"radius": true,
-				"style": true,
-				"width": true
-			}
 		},
 		"shadow": true,
 		"typography": {

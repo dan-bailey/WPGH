@@ -14,7 +14,9 @@ Show your GitHub activity with blocks: a customizable contribution graph, streak
 
 WPGH Blocks adds eight blocks for showing GitHub activity on your site. Everything is rendered on the server and cached, so pages stay fast and your GitHub token is never sent to visitors.
 
-Every block supports the standard WordPress design tools: border width, style, color and radius (per side), margin and padding (per side), background and text color, font size and shadow.
+Every block has its own Box panel with border width, style and color (per side), corner radius, and margin and padding (per side). It works in any theme, including classic themes that hide WordPress's own spacing and border tools. Background and text color, font size and shadow come from the standard WordPress design tools.
+
+The blocks are built for sidebars as well as full-width content. They adapt to the space they're in: the contribution graph shrinks to fit or switches to a vertical layout, stats tiles go from one row to a 2×2 grid, and the profile card stacks.
 
 **Blocks**
 

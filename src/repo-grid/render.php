@@ -37,7 +37,7 @@ $wpgh_show = array(
 	'updated'     => ! empty( $attributes['showUpdated'] ),
 );
 ?>
-<div <?php echo get_block_wrapper_attributes( array( 'style' => '--wpgh-columns:' . max( 1, min( 4, (int) $attributes['columns'] ) ) ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
+<div <?php echo wpgh_wrapper_attributes( $attributes, array( 'style' => '--wpgh-columns:' . max( 1, min( 4, (int) $attributes['columns'] ) ) ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 	<ul class="wpgh-repo-grid">
 		<?php foreach ( $wpgh_repos as $wpgh_repo ) : ?>
 			<?php
